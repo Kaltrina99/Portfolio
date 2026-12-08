@@ -1,6 +1,6 @@
 import {RiCodeView, RiComputerLine, RiServerFill} from 'react-icons/ri'
-import {BsBraces, BsCircleFill} from 'react-icons/bs'
-import { IProject, IServices, ISkill } from './type'
+import {BsBraces} from 'react-icons/bs'
+import { IProject, IServices } from './type'
 
 
 export const services:IServices[]=[
@@ -26,60 +26,30 @@ export const services:IServices[]=[
     }
 ]
 
-export const languages:ISkill[]=[
-    {
-        name:'.NET Core',
-        level:'80%',
-        Icon:BsCircleFill
-    },
-    {
-        name:'SQL Server',
-        level:'70%',
-        Icon:BsCircleFill
-    },
-    {
-        name:'JavaScript',
-        level:'70%',
-        Icon:BsCircleFill
-    },
-    {
-        name:'React',
-        level:'50%',
-        Icon:BsCircleFill
-    }, 
-    {
-        name:'Bootstrap',
-        level:'80%',
-        Icon:BsCircleFill
-    }
+export const technicalSkills = [
+    'C#',
+    'React',
+    'SQL',
+    'ASP.NET Core',
+    'API design',
+    'Microservices architecture',
+    'SharePoint',
+    '.NET 6',
+    'Blazor',
+    'JavaScript',
 ]
 
-export const tools:ISkill[]=[
-    {
-        name:'Visual Studio Code',
-        level:'90%',
-        Icon:BsCircleFill
-    },
-    {
-        name:'Canva',
-        level:'70%',
-        Icon:BsCircleFill
-    },
-    {
-        name:'Figma',
-        level:'50%',
-        Icon:BsCircleFill
-    },
-    {
-        name:'Krita',
-        level:'75%',
-        Icon:BsCircleFill
-    },
-    {
-        name:'Git',
-        level:'80%',
-        Icon:BsCircleFill
-    }
+export const certifications = [
+    'JavaScript (Intermediate)',
+    'SQL (Advanced)',
+    'Responsive Web Design',
+    'Fundamentals of Digital Marketing',
+    'JavaScript Algorithms and Data Structures',
+]
+
+export const languages = [
+    { name: 'Albanian', level: 'First language' },
+    { name: 'English', level: 'C1 · Advanced' },
 ]
 
 export const projects:IProject[]=[
@@ -97,7 +67,6 @@ export const projects:IProject[]=[
         description:"A web application for creating questionnaires and collecting data.",
         image_path:"/images/KapSurvey.png",
         deployed_url:"https://kapsurvey.com/",
-        github_url:"https://kapsurvey.com/",
         category:[".NET Core"],
         tag:[".NET Core","JavaScript","SQL Server","AMCharts","MailJet"]
     },
@@ -115,7 +84,6 @@ export const projects:IProject[]=[
         description:"A live-chat platform that helps businesses support website visitors and clients.",
         image_path:"/images/convosio-logo.jpg",
         deployed_url:"https://convosio.com/",
-        github_url:"https://convosio.com/",
         category:[".NET Core"],
         tag:[".NET Core","JavaScript","SQL Server"]
     },

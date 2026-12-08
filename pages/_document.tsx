@@ -3,17 +3,16 @@ import Document, { Html, Head, Main, NextScript } from 'next/document'
 class MyDocument extends Document {
   render() {
     return (
-      <Html lang='en' >
-        <Head >
-            <title>Kaltrina Aliu | Software Developer</title>
-            <meta name="description" content="Kaltrina Aliu is a software developer specializing in .NET, React, and web application development." />
-            <link rel="preconnect" href="https://fonts.gstatic.com" />
-            <link
-                href="https://fonts.googleapis.com/css2?family=Kaushan+Script&display=swap"
-                rel="stylesheet"
-            />
+      <Html lang="en">
+        <Head>
+          <title>Kaltrina Aliu | Full-Stack Software Developer</title>
+          <meta
+            name="description"
+            content="Kaltrina Aliu is a full-stack software developer working with React, .NET, and modern web applications."
+          />
+          <meta name="theme-color" content="#f8fafc" />
         </Head>
-        <body className='bg-gradient-to-r from-purple-600 to-yellowCS dark:from-dark-500 dark:to-dark-700 dark:text-white'>
+        <body className="min-h-screen antialiased">
           <Main />
           <NextScript />
         </body>

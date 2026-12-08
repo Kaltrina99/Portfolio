@@ -6,21 +6,25 @@ type ProjectCategory = Category | "All"
 export const NavItem : FunctionComponent<{
   value: ProjectCategory
   handlerFilterCategory: (category: ProjectCategory) => void
-  active: string
+  active: ProjectCategory
 }>
 = ({value,handlerFilterCategory,active}) => {
-    const className = `whitespace-nowrap rounded px-2 py-1 hover:text-purple-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-600 ${
-      active === value ? "text-purple-600" : ""
+    const className = `whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition-colors focus-visible:outline ${
+      active === value
+        ? "bg-indigo-600 text-white"
+        : "text-slate-600 hover:bg-slate-100 hover:text-slate-950 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
     }`
   return (
-    <button type="button" className={className} aria-pressed={active === value} onClick={() => handlerFilterCategory(value)}>{value}</button>
+    <button type="button" className={className} aria-pressed={active === value} onClick={() => handlerFilterCategory(value)}>
+      {value}
+    </button>
   )
 }
 
 
-const ProjectNavbar : FunctionComponent<{handlerFilterCategory:(category: ProjectCategory) => void,active:string}> = (props) => {
+const ProjectNavbar : FunctionComponent<{handlerFilterCategory:(category: ProjectCategory) => void,active:ProjectCategory}> = (props) => {
   return (
-    <nav aria-label="Filter projects" className="flex px-3 py-2 space-x-3 overflow-x-auto">
+    <nav aria-label="Filter projects" className="flex flex-wrap gap-2">
         <NavItem {...props} value="All"/>
         <NavItem {...props} value=".NET Core"/>
         <NavItem {...props} value="React"/>

@@ -1,26 +1,29 @@
 import Navbar from '../components/Navbar'
 import Sidebar from '../components/Sidebar'
 import '../styles/globals.css'
-import {ThemeProvider} from 'next-themes'
+import { ThemeProvider } from 'next-themes'
 
 function MyApp({ Component, pageProps }) {
-  return(
+  return (
     <ThemeProvider attribute="class">
-  <div className='grid grid-cols-12 gap-6 px-5 my-14 lg:mb-0 md:mb-16 sm:px-20 md:px-32 lg:px-36 xl:px-48'>
-    <div className='col-span-12 p-4 text-center bg-white dark:bg-dark-500 rounded-2xl lg:col-span-3 shadow-custom-light dark:shadow-custom-dark'>
-      <Sidebar/>
-    </div>
-    <div className='flex flex-col col-span-12 overflow-hidden bg-white dark:bg-dark-500 rounded-2xl lg:col-span-9 shadow-custom-light dark:shadow-custom-dark'>
-      <Navbar/>
-      <main className='flex flex-col flex-grow'>
-        <Component {...pageProps} />
-      </main>
-    </div>
-  </div>
-  </ThemeProvider>
+      <div className="min-h-screen bg-slate-50 text-slate-900 transition-colors dark:bg-slate-950 dark:text-slate-100">
+        <div className="mx-auto grid min-h-screen w-full max-w-7xl grid-cols-1 gap-5 px-4 py-5 sm:px-6 lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-8 lg:py-10">
+          <aside className="h-fit lg:sticky lg:top-10">
+            <Sidebar />
+          </aside>
+          <div className="flex min-w-0 flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
+            <Navbar />
+            <main className="flex-1">
+              <Component {...pageProps} />
+            </main>
+            <footer className="border-t border-slate-100 px-6 py-4 text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400 sm:px-10">
+              © {new Date().getFullYear()} Kaltrina Aliu
+            </footer>
+          </div>
+        </div>
+      </div>
+    </ThemeProvider>
   )
-
-
 }
 
 export default MyApp
