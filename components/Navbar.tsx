@@ -20,9 +20,9 @@ const Navbar = () => {
               key={route}
               href={route}
               aria-current={isActive ? 'page' : undefined}
-              className={`py-1 text-sm font-medium transition-colors ${
+              className={`site-nav-link inline-flex min-h-11 items-center py-1 text-sm font-medium transition-colors ${
                 isActive
-                  ? 'text-indigo-700 underline decoration-indigo-400 underline-offset-8 dark:text-indigo-300'
+                  ? 'text-indigo-700 dark:text-indigo-300'
                   : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
               }`}
             >
