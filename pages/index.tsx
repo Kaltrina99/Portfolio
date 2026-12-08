@@ -1,10 +1,9 @@
-//import {GetServerSidePropsContext, GetStaticPropsContext} from 'next'
 import ServiceCard from '../components/ServiceCard'
 import {services} from '../data'
 import {motion} from 'framer-motion'
 import {fadeInUp,stagger} from '../animations'
 
-const index = () => {
+const Home = () => {
   return (
     <div className='flex flex-col flex-grow px-6 pt-1'>
       <h5 className='my-3 font-medium'>As a .NET developer with some years of experience in the 
@@ -21,7 +20,7 @@ const index = () => {
         <motion.div variants={stagger} initial="initial" animate="animate" className='grid gap-6 lg:grid-cols-2'>
           {
             services.map(service=>(
-            <motion.div variants={fadeInUp}  className='bg-gray-100 rounded-lg dark:bg-dark-200 lg:col-span-1'>
+            <motion.div key={service.title} variants={fadeInUp}  className='bg-gray-100 rounded-lg dark:bg-dark-200 lg:col-span-1'>
             <ServiceCard service={service} />
             </motion.div>
             ))
@@ -33,26 +32,4 @@ const index = () => {
 }
 
 
-export default index
-/*
-export const getServerSideProps=async (context:GetServerSidePropsContext)=>{
-  const res=await fetch ('http://localhost:3000/api/services')
-  const data=await res.json()
-
-  return {
-    props:{
-      services:data.services,
-    }
-  }
-}
-
-export const getStaticProps=async (context:GetStaticPropsContext)=>{
-  const res=await fetch ('http://localhost:3000/api/services')
-  const data=await res.json()
-
-  return {
-    props:{
-      services:data.services,
-    }
-  }
-}*/
+export default Home

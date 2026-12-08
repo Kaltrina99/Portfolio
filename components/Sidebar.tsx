@@ -15,8 +15,8 @@ const Sidebar = () => {
     return (
         <div>
             <Image src={avatar}
-                alt="avatar.gif"
-                className='w-32 h-32 mx-auto round-full' />
+                alt="Kaltrina Aliu"
+                className='w-32 h-32 mx-auto rounded-full' />
             <h3 className='my-4 text-3xl font-medium tracking-wider font-kaushan dark:text-white'>
                 <span>Kaltrina</span> Aliu
             </h3>
@@ -31,7 +31,7 @@ const Sidebar = () => {
                 <a href='https://codepen.io/Kaltrina99'><AiFillCodepenSquare className='w-8 h-8 cursor-pointer' /></a>
                 <a href='https://www.freecodecamp.org/kaltrinaaliu'><AiFillCode className='w-8 h-8 cursor-pointer' /></a>
             </div>
-            <div className='py-4 my-5 bg-gray-200 dark:bg-dark-200' style={{marginLeft:'-1rem:',marginRight:'-1rem:'}}>
+            <div className='py-4 my-5 bg-gray-200 dark:bg-dark-200' style={{marginLeft:'-1rem',marginRight:'-1rem'}}>
                 <div className='flex items-center justify-center space-x-2'>
                 <GoLocation className='text-black dark:text-white'  />
                     <span ><a href='https://goo.gl/maps/qGsQixjBSZtu8Mjs8'>Pristina, Kosovo</a></span>
@@ -41,7 +41,7 @@ const Sidebar = () => {
             <button className='w-8/12 px-5 py-2 my-2 text-white rounded-full cursor-pointer bg-gradient-to-r from-purple-600 to-yellowCS focus:outline-none'
             onClick={()=>window.open('mailto:kaltrina99a@hotmail.com')}
             >Email Me</button>
-            <button onClick={changeTheme} className='w-8/12 px-5 py-2 my-2 text-white rounded-full cursor-pointer bg-gradient-to-r from-purple-600 to-yellowCS'>Toggle Theme</button>
+            <button onClick={changeTheme} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`} className='w-8/12 px-5 py-2 my-2 text-white rounded-full cursor-pointer bg-gradient-to-r from-purple-600 to-yellowCS'>Toggle Theme</button>
         </div>
     )
 }

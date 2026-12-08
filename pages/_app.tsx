@@ -12,7 +12,9 @@ function MyApp({ Component, pageProps }) {
     </div>
     <div className='flex flex-col col-span-12 overflow-hidden bg-white dark:bg-dark-500 rounded-2xl lg:col-span-9 shadow-custom-light dark:shadow-custom-dark'>
       <Navbar/>
-      <Component {...pageProps} />
+      <main className='flex flex-col flex-grow'>
+        <Component {...pageProps} />
+      </main>
     </div>
   </div>
   </ThemeProvider>

@@ -5,6 +5,8 @@ class MyDocument extends Document {
     return (
       <Html lang='en' >
         <Head >
+            <title>Kaltrina Aliu | Software Developer</title>
+            <meta name="description" content="Kaltrina Aliu is a software developer specializing in .NET, React, and web application development." />
             <link rel="preconnect" href="https://fonts.gstatic.com" />
             <link
                 href="https://fonts.googleapis.com/css2?family=Kaushan+Script&display=swap"
