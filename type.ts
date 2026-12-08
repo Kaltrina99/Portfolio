@@ -18,4 +18,10 @@ export interface IProject{
     tag:string[];
 }
 
+export interface IGithubRepository {
+    name: string;
+    description?: string;
+    url: string;
+}
+
 export type Category=".NET Core"|"React"|"Next"|"Challenges"

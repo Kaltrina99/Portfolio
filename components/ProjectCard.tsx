@@ -1,4 +1,4 @@
-import { FunctionComponent, useEffect, useRef, useState } from 'react'
+import { FunctionComponent, MouseEvent, useEffect, useRef, useState } from 'react'
 import { AiFillGithub, AiFillProject } from 'react-icons/ai'
 import { MdClose } from 'react-icons/md'
 import Image from 'next/image'
@@ -10,6 +10,10 @@ const ProjectCard: FunctionComponent<{ project: IProject }> = ({ project }) => {
   const triggerRef = useRef<HTMLButtonElement>(null)
   const closeRef = useRef<HTMLButtonElement>(null)
   const dialogRef = useRef<HTMLElement>(null)
+  const openDetails = (event: MouseEvent<HTMLButtonElement>) => {
+    triggerRef.current = event.currentTarget
+    setShowDetail(true)
+  }
 
   useEffect(() => {
     if (!showDetail) return
@@ -46,40 +50,44 @@ const ProjectCard: FunctionComponent<{ project: IProject }> = ({ project }) => {
 
   return (
     <>
-      <article className="group overflow-hidden rounded-2xl border border-slate-200 bg-white transition-shadow hover:shadow-lg hover:shadow-slate-200/60 dark:border-slate-800 dark:bg-slate-900 dark:hover:shadow-black/20">
+      <article className="grid gap-4 py-5 sm:grid-cols-[7rem_minmax(0,1fr)_auto] sm:items-center sm:gap-6">
         <button
           ref={triggerRef}
           type="button"
           className="block w-full overflow-hidden bg-slate-100 text-left focus-visible:outline dark:bg-slate-800"
           aria-label={`View details for ${name}`}
           aria-haspopup="dialog"
-          onClick={() => setShowDetail(true)}
+          onClick={openDetails}
         >
           <Image
             src={image_path}
             alt=""
-            className="h-48 w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-            height={192}
-            width={384}
-            sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
+            className="h-28 w-full object-cover"
+            height={112}
+            width={112}
+            sizes="(max-width: 640px) 100vw, 112px"
           />
         </button>
-        <div className="p-5">
-          <h3 className="text-lg font-semibold text-slate-950 dark:text-white">{name}</h3>
-          <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">{description}</p>
-          <ul className="mt-4 flex flex-wrap gap-2" aria-label={`${name} technologies`}>
-            {tag.slice(0, 4).map((technology) => (
-              <li key={technology} className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300">
-                {technology}
-              </li>
-            ))}
-          </ul>
+        <div>
+          <h2 className="text-lg font-semibold text-slate-900 dark:text-white">{name}</h2>
+          <p className="mt-1 text-sm leading-6 text-slate-600 dark:text-slate-300">{description}</p>
+          <p className="mt-2 text-xs leading-5 text-slate-500 dark:text-slate-400" aria-label={`${name} technologies`}>
+            {tag.join(' · ')}
+          </p>
         </div>
+        <button
+          type="button"
+          onClick={openDetails}
+          aria-haspopup="dialog"
+          className="justify-self-start text-sm font-medium text-indigo-700 underline decoration-indigo-300 underline-offset-4 hover:text-indigo-900 focus-visible:outline dark:text-indigo-300 dark:decoration-indigo-700 dark:hover:text-indigo-200 sm:justify-self-end"
+        >
+          Details
+        </button>
       </article>
 
       {showDetail && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/70 p-4"
           onMouseDown={(event) => {
             if (event.target === event.currentTarget) setShowDetail(false)
           }}
@@ -89,7 +97,7 @@ const ProjectCard: FunctionComponent<{ project: IProject }> = ({ project }) => {
             aria-modal="true"
             aria-labelledby={`project-title-${name}`}
             ref={dialogRef}
-            className="relative grid max-h-[90vh] w-full max-w-4xl overflow-auto rounded-3xl border border-slate-200 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900 md:grid-cols-2"
+            className="relative grid max-h-[90vh] w-full max-w-4xl overflow-auto border border-slate-200 bg-white shadow-xl dark:border-slate-700 dark:bg-slate-900 md:grid-cols-2"
           >
             <div className="bg-slate-100 dark:bg-slate-800">
               <Image
@@ -102,24 +110,24 @@ const ProjectCard: FunctionComponent<{ project: IProject }> = ({ project }) => {
               />
             </div>
             <div className="p-6 sm:p-8">
-              <p className="text-sm font-semibold uppercase tracking-[0.16em] text-indigo-600 dark:text-indigo-300">Selected project</p>
-              <h2 id={`project-title-${name}`} className="mt-2 pr-10 text-2xl font-bold tracking-tight text-slate-950 dark:text-white">{name}</h2>
+              <p className="text-sm font-medium text-indigo-700 dark:text-indigo-300">Project details</p>
+              <h2 id={`project-title-${name}`} className="mt-2 pr-10 text-2xl font-semibold tracking-tight text-slate-900 dark:text-white">{name}</h2>
               <p className="mt-4 leading-7 text-slate-600 dark:text-slate-300">{description}</p>
-              <ul className="mt-5 flex flex-wrap gap-2" aria-label={`${name} technologies`}>
+                <ul className="mt-5 flex flex-wrap gap-x-3 gap-y-1" aria-label={`${name} technologies`}>
                 {tag.map((technology) => (
-                  <li key={technology} className="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                    <li key={technology} className="text-xs font-medium text-slate-600 dark:text-slate-300">
                     {technology}
                   </li>
                 ))}
               </ul>
               <div className="mt-7 flex flex-wrap gap-3">
                 {github_url && (
-                  <a href={github_url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:border-indigo-300 hover:text-indigo-700 focus-visible:outline dark:border-slate-700 dark:text-slate-200 dark:hover:text-indigo-300">
+                  <a href={github_url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm font-semibold text-slate-700 underline decoration-slate-300 underline-offset-4 hover:text-indigo-700 focus-visible:outline dark:text-slate-200 dark:decoration-slate-700 dark:hover:text-indigo-300">
                     <AiFillGithub aria-hidden="true" /> Source code
                   </a>
                 )}
                 {deployed_url !== github_url && (
-                  <a href={deployed_url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 focus-visible:outline">
+                  <a href={deployed_url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm font-semibold text-indigo-700 underline decoration-indigo-300 underline-offset-4 hover:text-indigo-900 focus-visible:outline dark:text-indigo-300 dark:decoration-indigo-700 dark:hover:text-indigo-200">
                     <AiFillProject aria-hidden="true" /> Visit project
                   </a>
                 )}
@@ -130,7 +138,7 @@ const ProjectCard: FunctionComponent<{ project: IProject }> = ({ project }) => {
               type="button"
               onClick={() => setShowDetail(false)}
               aria-label={`Close ${name} details`}
-              className="absolute right-4 top-4 grid h-10 w-10 place-items-center rounded-xl bg-white text-slate-600 shadow-sm hover:text-slate-950 focus-visible:outline dark:bg-slate-800 dark:text-slate-200 dark:hover:text-white"
+              className="absolute right-4 top-4 grid h-10 w-10 place-items-center bg-white text-slate-600 hover:text-slate-900 focus-visible:outline dark:bg-slate-800 dark:text-slate-200 dark:hover:text-white"
             >
               <MdClose size={22} aria-hidden="true" />
             </button>

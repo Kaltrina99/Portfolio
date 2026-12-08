@@ -10,11 +10,11 @@ const socialLinks = [
 ]
 
 const Sidebar = () => {
-  const { theme, setTheme } = useTheme()
-  const nextTheme = theme === 'dark' ? 'light' : 'dark'
+  const { resolvedTheme, setTheme } = useTheme()
+  const nextTheme = resolvedTheme === 'dark' ? 'light' : 'dark'
 
   return (
-    <section className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:flex sm:items-center sm:gap-5 lg:block lg:p-6">
+    <section className="sm:flex sm:items-center sm:gap-5 lg:block">
       <div className="flex items-center gap-4 sm:flex-1 lg:block">
         <Image
           src="/avatar.gif"
@@ -25,9 +25,9 @@ const Sidebar = () => {
           priority
         />
         <div className="lg:mt-5 lg:text-center">
-          <h1 className="text-xl font-bold tracking-tight text-slate-950 dark:text-white sm:text-2xl">Kaltrina Aliu</h1>
-          <p className="mt-1 text-sm font-medium text-indigo-700 dark:text-indigo-300">Full-Stack Software Developer</p>
-          <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">Pristina, Kosovo</p>
+          <p className="text-xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-2xl">Kaltrina Aliu</p>
+          <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">Software developer</p>
+          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Pristina, Kosovo</p>
         </div>
       </div>
 
@@ -40,7 +40,7 @@ const Sidebar = () => {
                 target="_blank"
                 rel="noreferrer"
                 aria-label={label}
-                className="grid h-10 w-10 place-items-center rounded-xl text-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-indigo-700 focus-visible:outline dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-indigo-300"
+                className="grid h-10 w-10 place-items-center text-lg text-slate-500 transition-colors hover:text-indigo-700 focus-visible:outline dark:text-slate-400 dark:hover:text-indigo-300"
               >
                 <Icon aria-hidden="true" />
               </a>
@@ -50,7 +50,7 @@ const Sidebar = () => {
         <a
           href="/assets/KaltrinaALIU_CV.pdf"
           download="KaltrinaALIU_CV.pdf"
-          className="rounded-xl bg-indigo-600 px-4 py-2.5 text-center text-sm font-semibold text-white transition-colors hover:bg-indigo-700 focus-visible:outline"
+          className="text-sm font-semibold text-indigo-700 underline decoration-indigo-300 underline-offset-4 hover:text-indigo-900 focus-visible:outline dark:text-indigo-300 dark:decoration-indigo-700 dark:hover:text-indigo-200"
         >
           Download CV
         </a>
@@ -59,7 +59,7 @@ const Sidebar = () => {
       <div className="mt-4 grid grid-cols-2 gap-3 lg:mt-5 lg:grid-cols-1">
         <a
           href="mailto:kaltrina99a@hotmail.com"
-          className="rounded-xl border border-slate-200 px-4 py-2.5 text-center text-sm font-medium text-slate-700 transition-colors hover:border-indigo-300 hover:text-indigo-700 focus-visible:outline dark:border-slate-700 dark:text-slate-200 dark:hover:text-indigo-300"
+          className="text-sm font-medium text-slate-700 underline decoration-slate-300 underline-offset-4 transition-colors hover:text-indigo-700 focus-visible:outline dark:text-slate-200 dark:decoration-slate-700 dark:hover:text-indigo-300"
         >
           Contact
         </a>
@@ -67,7 +67,7 @@ const Sidebar = () => {
           type="button"
           onClick={() => setTheme(nextTheme)}
           aria-label={`Switch to ${nextTheme} theme`}
-          className="rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:border-indigo-300 hover:text-indigo-700 focus-visible:outline dark:border-slate-700 dark:text-slate-200 dark:hover:text-indigo-300"
+          className="text-sm font-medium text-slate-700 underline decoration-slate-300 underline-offset-4 transition-colors hover:text-indigo-700 focus-visible:outline dark:text-slate-200 dark:decoration-slate-700 dark:hover:text-indigo-300"
         >
           {nextTheme === 'dark' ? 'Dark theme' : 'Light theme'}
         </button>
