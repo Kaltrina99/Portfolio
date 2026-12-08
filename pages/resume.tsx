@@ -3,7 +3,7 @@ import SkillTag from '../components/SkillTag'
 
 const Resume = () => (
   <div className="space-y-12 py-8 sm:py-10">
-    <header className="max-w-2xl border-b border-slate-200 pb-8 dark:border-slate-800">
+    <header className="reveal max-w-2xl border-b border-slate-200 pb-8 dark:border-slate-800">
       <p className="text-sm font-medium text-indigo-700 dark:text-indigo-300">Experience & background</p>
       <h1 className="mt-3 text-3xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-4xl">My work, over time.</h1>
       <p className="mt-4 leading-7 text-slate-600 dark:text-slate-300">
@@ -11,7 +11,7 @@ const Resume = () => (
       </p>
     </header>
 
-    <section aria-labelledby="experience-heading">
+    <section aria-labelledby="experience-heading" className="reveal reveal-delay-1">
       <div className="mb-6 flex items-end justify-between gap-4">
         <div>
           <p className="text-sm font-medium text-slate-500 dark:text-slate-400">Career</p>
@@ -22,8 +22,8 @@ const Resume = () => (
         </span>
       </div>
       <ol className="divide-y divide-slate-200 border-y border-slate-200 dark:divide-slate-800 dark:border-slate-800">
-        {experiences.map(({ role, company, period, highlights }) => (
-          <li key={`${company}-${role}`} className="grid gap-2 py-5 sm:grid-cols-[minmax(150px,0.7fr)_2fr] sm:gap-8">
+        {experiences.map(({ role, company, period, highlights }, index) => (
+          <li key={`${company}-${role}`} className="reveal-row grid gap-2 py-5 sm:grid-cols-[minmax(150px,0.7fr)_2fr] sm:gap-8" style={{ animationDelay: `${Math.min(index * 50, 250)}ms` }}>
             <p className="text-sm text-slate-500 dark:text-slate-400">{period}</p>
             <div>
               <div>

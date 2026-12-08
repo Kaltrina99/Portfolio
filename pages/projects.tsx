@@ -18,7 +18,7 @@ const Projects = () => {
 
   return (
     <div className="space-y-12 py-8 sm:py-10">
-      <header className="border-b border-slate-200 pb-6 dark:border-slate-800">
+      <header className="reveal border-b border-slate-200 pb-6 dark:border-slate-800">
         <p className="text-sm font-medium text-indigo-700 dark:text-indigo-300">Selected work</p>
         <h1 className="mt-2 text-3xl font-semibold tracking-tight text-slate-900 dark:text-white">Projects</h1>
         <p className="mt-3 max-w-2xl leading-7 text-slate-600 dark:text-slate-300">
@@ -26,7 +26,7 @@ const Projects = () => {
         </p>
       </header>
 
-      <section aria-labelledby="repositories-heading">
+      <section aria-labelledby="repositories-heading" className="reveal reveal-delay-1">
         <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
           <div>
             <p className="text-sm font-medium text-slate-500 dark:text-slate-400">Public source code</p>
@@ -54,8 +54,8 @@ const Projects = () => {
         </p>
         {repositories.length > 0 ? (
           <ul className="divide-y divide-slate-200 border-y border-slate-200 dark:divide-slate-800 dark:border-slate-800">
-            {repositories.map((repository) => (
-              <li key={repository.name} className="flex flex-col gap-2 py-4 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
+            {repositories.map((repository, index) => (
+              <li key={repository.name} className="reveal-row flex flex-col gap-2 py-4 sm:flex-row sm:items-start sm:justify-between sm:gap-6" style={{ animationDelay: `${Math.min(index * 28, 220)}ms` }}>
                 <div>
                   <h3 className="font-medium text-slate-900 dark:text-white">
                     <a href={repository.url} target="_blank" rel="noreferrer" className="underline decoration-slate-300 underline-offset-4 hover:text-indigo-700 focus-visible:outline dark:decoration-slate-700 dark:hover:text-indigo-300">
@@ -74,7 +74,7 @@ const Projects = () => {
         )}
       </section>
 
-      <section aria-labelledby="selected-projects-heading">
+      <section aria-labelledby="selected-projects-heading" className="reveal reveal-delay-2">
         <div className="mb-5">
           <p className="text-sm font-medium text-slate-500 dark:text-slate-400">Selected work</p>
           <h2 id="selected-projects-heading" className="mt-1 text-2xl font-semibold tracking-tight text-slate-900 dark:text-white">Project details</h2>

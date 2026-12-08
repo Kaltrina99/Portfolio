@@ -120,30 +120,12 @@ export const experiences = [
 
 export const projects:IProject[]=[
     {
-        name:"Survey Web - RiVlersim",
-        description:"A survey management application for creating surveys and collecting data, inspired by KapSurvey.",
-        image_path:"/images/Rivleresim.png",
-        deployed_url:"https://github.com/Kaltrina99/Survey.Web",
-        github_url:"https://github.com/Kaltrina99/Survey.Web",
-        category:[".NET Core","Challenges"],
-        tag:[".NET Core","JavaScript","SQL Server","Bootstrap","AMCharts","MailJet"]
-    },
-    {
         name:"KapSurvey",
         description:"A web application for creating questionnaires and collecting data.",
         image_path:"/images/KapSurvey.png",
         deployed_url:"https://kapsurvey.com/",
         category:[".NET Core"],
         tag:[".NET Core","JavaScript","SQL Server","AMCharts","MailJet"]
-    },
-    {
-        name:"Portfolio",
-        description:"My portfolio website.",
-        image_path:"/images/avatar.gif",
-        deployed_url:"https://github.com/Kaltrina99/Portfolio",
-        github_url:"https://github.com/Kaltrina99/Portfolio",
-        category:["React","Next","Challenges"],
-        tag:["React.js","Next.js","TypeScript","Tailwind"]
     },
     {
         name:"Convosio",
@@ -154,38 +136,25 @@ export const projects:IProject[]=[
         tag:[".NET Core","JavaScript","SQL Server"]
     },
     {
-        name:"Carpool",
-        description:"A carpooling app built with React Native.",
-        image_path:"/images/Carpool.png",
-        deployed_url:"https://github.com/Kaltrina99/Carpool",
-        github_url:"https://github.com/Kaltrina99/Carpool",
-        category:["React","Challenges"],
-        tag:["React Native"]
+        name:"GRCToolbox",
+        description:"Contributes to the GRCToolbox at Swiss GRC as a full-stack developer using React and .NET, with SharePoint in the product stack.",
+        category:[".NET Core","React"],
+        tag:["React",".NET","SharePoint"]
     }
 ]
 
 export const githubRepositories: IGithubRepository[] = [
-    { name: 'A2PMessage', url: 'https://github.com/Kaltrina99/A2PMessage' },
     { name: 'Atelier', url: 'https://github.com/Kaltrina99/Atelier' },
     { name: 'Barber.Co', url: 'https://github.com/Kaltrina99/Barber.Co' },
     { name: 'Barista.OS', url: 'https://github.com/Kaltrina99/Barista.OS' },
     { name: 'BasicProject', description: 'BasicProject using repository pattern', url: 'https://github.com/Kaltrina99/BasicProject' },
-    { name: 'BillingProject', url: 'https://github.com/Kaltrina99/BillingProject' },
-    { name: 'Carpool', description: 'React Native', url: 'https://github.com/Kaltrina99/Carpool' },
-    { name: 'GraphPoint', url: 'https://github.com/Kaltrina99/GraphPoint' },
-    { name: 'Hospital', url: 'https://github.com/Kaltrina99/Hospital' },
     { name: 'Interview-Coach', description: 'Interview Coach Helper', url: 'https://github.com/Kaltrina99/Interview-Coach' },
-    { name: 'Inventory', description: 'Inventory app', url: 'https://github.com/Kaltrina99/Inventory' },
     { name: 'king-app', url: 'https://github.com/Kaltrina99/king-app' },
-    { name: 'LegalOffice', url: 'https://github.com/Kaltrina99/LegalOffice' },
     { name: 'meme_generator', url: 'https://github.com/Kaltrina99/meme_generator' },
     { name: 'Notes', url: 'https://github.com/Kaltrina99/Notes' },
     { name: 'Portfolio', description: 'Portfolio project', url: 'https://github.com/Kaltrina99/Portfolio' },
     { name: 'ProjectBase', url: 'https://github.com/Kaltrina99/ProjectBase' },
     { name: 'quizzical-trivia-master', url: 'https://github.com/Kaltrina99/quizzical-trivia-master' },
-    { name: 'SalesforceAPI', url: 'https://github.com/Kaltrina99/SalesforceAPI' },
     { name: 'Survey.Web', url: 'https://github.com/Kaltrina99/Survey.Web' },
-    { name: 'test-new2', url: 'https://github.com/Kaltrina99/test-new2' },
-    { name: 'Tick', url: 'https://github.com/Kaltrina99/Tick' },
     { name: 'TicketAPI', description: 'TicketAPI using CQRS pattern', url: 'https://github.com/Kaltrina99/TicketAPI' },
 ]
