@@ -11,8 +11,7 @@ const resume = () => {
             <div className="">
               <h3 className="my-2 text-xl font-bold">BSc Software Engineering</h3>
               <p className="font-semibold">Riinvest College (2017-2021)</p>
-              <p className="my-3">I graduated in Software Engineering 
-              <br/>from Riinvest College</p>
+              <p className="my-3">I graduated in Software Engineering from Riinvest College.</p>
             </div>
           </motion.div>
        

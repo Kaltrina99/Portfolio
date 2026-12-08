@@ -1,4 +1,3 @@
-import avatar from '../public/avatar.gif'
 import Image from 'next/image'
 import { AiFillGithub, AiFillLinkedin, AiFillCodepenSquare, AiFillCode } from 'react-icons/ai'
 import { GoLocation } from 'react-icons/go'
@@ -14,7 +13,7 @@ const Sidebar = () => {
     }
     return (
         <div>
-            <Image src={avatar}
+            <Image src="/avatar.gif"
                 alt="Kaltrina Aliu"
                 className='w-32 h-32 mx-auto rounded-full' />
             <h3 className='my-4 text-3xl font-medium tracking-wider font-kaushan dark:text-white'>

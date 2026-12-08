@@ -22,7 +22,7 @@ const ProjectNavbar : FunctionComponent<{handlerFilterCategory:(category: Projec
   return (
     <nav aria-label="Filter projects" className="flex px-3 py-2 space-x-3 overflow-x-auto">
         <NavItem {...props} value="All"/>
-        <NavItem {...props} value=".Net Core"/>
+        <NavItem {...props} value=".NET Core"/>
         <NavItem {...props} value="React"/>
         <NavItem {...props} value="Next"/>
         <NavItem {...props} value="Challenges"/>

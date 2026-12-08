@@ -6,15 +6,7 @@ import {fadeInUp,stagger} from '../animations'
 const Home = () => {
   return (
     <div className='flex flex-col flex-grow px-6 pt-1'>
-      <h5 className='my-3 font-medium'>As a .NET developer with some years of experience in the 
-        industry, I am skilled in building and maintaining applications 
-        using .NET frameworks and technologies. 
-        I am a problem-solver at heart and enjoy the challenge of 
-        tackling complex coding puzzles. In my free time, 
-        I enjoy spending time with my dog and watching movies.
-        I am always looking for opportunities to learn and grow as a 
-        developer and am excited to take on new challenges
-      </h5>
+      <p className='my-3 font-medium'>As a .NET developer with experience in the industry, I build and maintain applications using .NET frameworks and technologies. I enjoy solving complex coding problems. In my free time, I enjoy spending time with my dog and watching movies. I am always looking for opportunities to learn and grow as a developer, and I am excited to take on new challenges.</p>
       <div className='flex-grow p-4 mt-5 bg-gray-200 dark:bg-dark-400' style={{marginLeft:'-1.5rem',marginRight:'-1.5rem'}}>
         <h6 className='my-3 text-xl font-bold tracking-wider '>What I offer</h6>
         <motion.div variants={stagger} initial="initial" animate="animate" className='grid gap-6 lg:grid-cols-2'>

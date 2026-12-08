@@ -28,7 +28,7 @@ export const services:IServices[]=[
 
 export const languages:ISkill[]=[
     {
-        name:'.Net Core',
+        name:'.NET Core',
         level:'80%',
         Icon:BsCircleFill
     },
@@ -89,8 +89,8 @@ export const projects:IProject[]=[
         image_path:"/images/Rivleresim.png",
         deployed_url:"https://github.com/Kaltrina99/Survey.Web",
         github_url:"https://github.com/Kaltrina99/Survey.Web",
-        category:[".Net Core","Challenges"],
-        tag:[".Net Core","JavaScript","Sql Server","Bootstrap","AMCharts","MailJet"]
+        category:[".NET Core","Challenges"],
+        tag:[".NET Core","JavaScript","SQL Server","Bootstrap","AMCharts","MailJet"]
     },
     {
         name:"KapSurvey",
@@ -98,12 +98,12 @@ export const projects:IProject[]=[
         image_path:"/images/KapSurvey.png",
         deployed_url:"https://kapsurvey.com/",
         github_url:"https://kapsurvey.com/",
-        category:[".Net Core"],
-        tag:[".Net Core","JavaScript","Sql Server","AMCharts","MailJet"]
+        category:[".NET Core"],
+        tag:[".NET Core","JavaScript","SQL Server","AMCharts","MailJet"]
     },
     {
         name:"Portfolio",
-        description:"My own portfolio website",
+        description:"My portfolio website.",
         image_path:"/images/avatar.gif",
         deployed_url:"https://github.com/Kaltrina99/Portfolio",
         github_url:"https://github.com/Kaltrina99/Portfolio",
@@ -116,12 +116,12 @@ export const projects:IProject[]=[
         image_path:"/images/convosio-logo.jpg",
         deployed_url:"https://convosio.com/",
         github_url:"https://convosio.com/",
-        category:[".Net Core"],
-        tag:[".Net Core","JavaScript","Sql Server",]
+        category:[".NET Core"],
+        tag:[".NET Core","JavaScript","SQL Server"]
     },
     {
         name:"Carpool",
-        description:"A carpool version of an app using React Native",
+        description:"A carpooling app built with React Native.",
         image_path:"/images/Carpool.png",
         deployed_url:"https://github.com/Kaltrina99/Carpool",
         github_url:"https://github.com/Kaltrina99/Carpool",

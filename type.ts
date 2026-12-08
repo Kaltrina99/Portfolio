@@ -24,4 +24,4 @@ export interface IProject{
     tag:string[];
 }
 
-export type Category=".Net Core"|"React"|"Next"|"Challenges"
+export type Category=".NET Core"|"React"|"Next"|"Challenges"
